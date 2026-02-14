@@ -118,12 +118,23 @@ export default function RocketSaaS() {
         const faceMaterial = new THREE.MeshBasicMaterial({
           map: texture,
           transparent: true,
-          side: THREE.DoubleSide
+          side: THREE.DoubleSide,
+          // Boost saturation and brightness
+          color: 0xffffff, // White multiplier (neutral)
+          emissive: 0xffffff, // Add emissive glow for brightness
+          emissiveIntensity: 0.3, // Brightness boost
         });
         const face = new THREE.Mesh(faceGeometry, faceMaterial);
         face.position.y = 3.2; // Position on top of rocket nose (adjusted for bigger size)
         face.position.z = 0.5; // Slightly in front
+        face.rotation.x = Math.PI; // Rotate 180 degrees to face upward!
         rocketGroup.add(face);
+        
+        // Add a subtle point light on the face for extra brightness
+        const faceLight = new THREE.PointLight(0xffffff, 0.5, 5);
+        faceLight.position.copy(face.position);
+        faceLight.position.z += 2;
+        rocketGroup.add(faceLight);
       },
       undefined,
       (error) => {
